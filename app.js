@@ -163,17 +163,17 @@ function resize() {
 let KEYS = [];
 function updateKeyframes() {
   const mobile = W < 900;
-  const xL = mobile ? 0 : -W * 0.20;
-  const xR = mobile ? 0 : W * 0.21;
-  const yUp = mobile ? H * 0.16 : H * 0.09;
+  const xL = mobile ? 0 : -W * 0.235;
+  const xR = mobile ? 0 : W * 0.245;
+  const yUp = mobile ? H * 0.18 : H * 0.10;
   KEYS = [
-    { p: 0.00, explode: 0,    x: 0,  y: yUp * 0.6, scale: 1,    opacity: 1, rotY: -0.18 },
-    { p: 0.16, explode: 0.15, x: 0,  y: yUp,       scale: 1,    opacity: 1, rotY: 0.06 },
-    { p: 0.34, explode: 1,    x: xL, y: yUp * 0.4, scale: 0.92, opacity: 1, rotY: 0.22 },
-    { p: 0.50, explode: 0.05, x: xR, y: yUp * 0.8, scale: 0.86, opacity: 1, rotY: -0.2 },
-    { p: 0.66, explode: 0.3,  x: xR, y: yUp,       scale: 0.8,  opacity: 1, rotY: 0.1 },
-    { p: 0.80, explode: 0.55, x: 0,  y: H * 0.26,  scale: 0.62, opacity: 0, rotY: 0.3 },
-    { p: 1.00, explode: 0.7,  x: 0,  y: H * 0.3,   scale: 0.5,  opacity: 0, rotY: 0.4 }
+    { p: 0.00, explode: 0,    x: xL * 0.72, y: yUp * 0.5, scale: 1,    opacity: 1, rotY: -0.18 },
+    { p: 0.15, explode: 0.12, x: xL * 0.8,  y: yUp * 0.8, scale: 0.96, opacity: 1, rotY: 0.06 },
+    { p: 0.33, explode: 1,    x: xL,        y: yUp * 0.1, scale: 0.74, opacity: 1, rotY: 0.22 },
+    { p: 0.48, explode: 0.05, x: xR,        y: yUp * 0.7, scale: 0.84, opacity: 1, rotY: -0.2 },
+    { p: 0.62, explode: 0.22, x: xR * 1.1,  y: yUp * 0.9, scale: 0.7,  opacity: 0.55, rotY: 0.1 },
+    { p: 0.74, explode: 0.4,  x: 0,         y: H * 0.24,  scale: 0.5,  opacity: 0, rotY: 0.3 },
+    { p: 1.00, explode: 0.5,  x: 0,         y: H * 0.28,  scale: 0.45, opacity: 0, rotY: 0.4 }
   ];
 }
 
@@ -224,7 +224,7 @@ function loop() {
     group.scale.setScalar(sc);
     group.rotation.y = state.rotY + mouse.x * .25 + Math.sin(t * .5) * .04;
     group.rotation.x = -0.06 + mouse.y * .12;
-    const gap = state.explode * 130;
+    const gap = state.explode * 104;
     meshes.forEach((m, i) => {
       const off = (i - (LAYERS.length - 1) / 2) * gap;
       m.position.y = baseY[i] + off;
