@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>برجر — منيو وطلب أونلاين</title>
+<meta name="description" content="منيو برجر بالصور والأسعار، اطلب من موبايلك وشوف فاتورتك بتكبر.">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="logo" href="#hero"><span class="logo-mark">B</span><span class="logo-txt" data-brand-ar>برجر</span></a>
+  <nav class="nav">
+    <a href="#menu">المنيو</a>
+    <a href="#receipt">طلبك</a>
+    <a class="pill" href="#order">اطلب</a>
+  </nav>
+</header>
+
+<main>
+  <section id="hero" class="sec hero">
+    <div class="hero-word" aria-hidden="true"><span data-brand>BURGER</span></div>
+    <div class="hero-copy">
+      <p class="eyebrow">مطعم برجر · القاهرة</p>
+      <h1 class="hero-title">برجر طازة بيتعمل قدامك،<br>من أول العيشة لآخر لقمة.</h1>
+      <div class="row">
+        <a class="btn solid" href="#menu">شوف المنيو</a>
+        <a class="btn ghost" href="#order">اطلب دلوقتي</a>
+      </div>
+      <p class="hint">اسحب لتحت <span>↓</span></p>
+    </div>
+  </section>
+
+  <section id="story" class="sec story">
+    <div class="story-head">
+      <h2>كل طبقة ليها حكاية</h2>
+      <p>مفيش حاجة مخبّية. اسحب وشوف اللي جوّه البرجر.</p>
+    </div>
+    <ol class="ings">
+      <li><b>01</b><span>عيشة بريوش</span><em>بتتعمل طازة كل يوم، مدهنة زبدة.</em></li>
+      <li><b>02</b><span>خس أيسبرج</span><em>مقرمش ومقطّع في نفس اللحظة.</em></li>
+      <li><b>03</b><span>طماطم بلدي</span><em>حلوة وطرية، مش من التلاجة.</em></li>
+      <li><b>04</b><span>جبنة شيدر</span><em>سايحة على اللحمة وهي سخنة.</em></li>
+      <li><b>05</b><span>لحمة ١٠٠٪ بقري</span><em>مشوية على الفحم، ٢٢٠ جرام.</em></li>
+      <li><b>06</b><span>عيشة تحت</span><em>محمّصة على السخان ومدهنة.</em></li>
+    </ol>
+  </section>
+
+  <section id="menu" class="sec menu">
+    <div class="menu-head">
+      <h2>المنيو</h2>
+      <p>الأسعار بالجنيه المصري. دوس <b>+</b> وزوّد اللي انت عايزه.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="receipt" class="sec receipt">
+    <div class="receipt-head">
+      <h2>فاتورتك بتطول</h2>
+      <p>كل حاجة تزودها بتظهر هنا على طول.</p>
+    </div>
+    <div class="paper" id="paper">
+      <div class="paper-top"><span data-brand>BURGER</span><span>فاتورة</span></div>
+      <div class="paper-lines" id="lines"></div>
+      <div class="paper-total"><span>الإجمالي</span><b><span id="total">0</span> ج</b></div>
+      <button class="btn solid wide" id="confirm">أكد الطلب</button>
+      <div class="stamp" id="stamp"><span>تم استلام طلبك</span><b id="code">#0000</b><span class="stamp-sub">هنتواصل معاك على واتساب</span></div>
+    </div>
+  </section>
+
+  <section id="order" class="sec order">
+    <div class="props">
+      <img class="p p-fries" src="assets/layers/fries.png" alt="">
+      <img class="p p-box" src="assets/layers/box_closed.png" alt="">
+      <img class="p p-cup" src="assets/layers/cup.png" alt="">
+    </div>
+    <div class="order-copy">
+      <h2>جاهز للطلب؟</h2>
+      <p>طلبك بيوصلك في ٣٠ دقيقة، والدفع كاش عند الاستلام.</p>
+      <a class="btn solid" href="#receipt">اطلب دلوقتي</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span data-brand>BURGER</span>
+  <small>نسخة تجريبية للعرض — الأصناف والأسعار بتتغير من لوحة المطعم.</small>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
