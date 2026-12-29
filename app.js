@@ -203,7 +203,7 @@ function onScroll() {
   const p = progress;
   const s = sample(p);
   Object.assign(target, s);
-  target.y = -s.y * unitsPerPx; // screen y down -> world y up
+  target.y = s.y * unitsPerPx; // px up -> world +y
   target.x = s.x * unitsPerPx;
   const cls = p > 0.62 && p < 0.86 ? 'cream' : (p >= 0.86 ? '' : (p > 0.40 ? 'red' : (p > 0.16 ? 'warm' : '')));
   document.body.classList.remove('cream', 'warm', 'red');
