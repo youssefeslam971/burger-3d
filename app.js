@@ -163,7 +163,7 @@ function resize() {
 let KEYS = [];
 function updateKeyframes() {
   const mobile = W < 900;
-  const xL = mobile ? 0 : -W * 0.30;
+  const xL = mobile ? 0 : -W * 0.34;
   const xR = mobile ? 0 : W * 0.28;
   const yUp = mobile ? H * 0.20 : H * 0.14;
   KEYS = [
