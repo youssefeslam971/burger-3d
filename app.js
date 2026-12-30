@@ -174,7 +174,7 @@ function updateKeyframes() {
     { p: 0.15, explode: 0.12, x: xL * 0.7,  y: yUp * 0.9, scale: 0.80, opacity: 1, rotY: 0.06 },
     { p: 0.33, explode: 1,    x: xL,        y: yUp * 0.35, scale: 0.62, opacity: 1, rotY: 0.22 },
     { p: 0.48, explode: 0.05, x: xR,        y: yUp * 0.8,  scale: 0.74, opacity: 1, rotY: -0.2 },
-    { p: 0.62, explode: 0.2,  x: xR * 1.1,  y: yUp * 1.0,  scale: 0.6,  opacity: 0.35, rotY: 0.1 },
+    { p: 0.58, explode: 0.2,  x: xR * 1.1,  y: yUp * 1.0,  scale: 0.6,  opacity: 0, rotY: 0.1 },
     { p: 0.74, explode: 0.4,  x: 0,         y: H * 0.24,   scale: 0.45, opacity: 0, rotY: 0.3 },
     { p: 1.00, explode: 0.5,  x: 0,         y: H * 0.28,   scale: 0.4,  opacity: 0, rotY: 0.4 }
   ];
