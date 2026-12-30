@@ -156,7 +156,7 @@ function resize() {
   camera.aspect = W / H; camera.updateProjectionMatrix();
   const visH = 2 * Math.tan((camera.fov / 2) * Math.PI / 180) * camera.position.z;
   unitsPerPx = visH / H;
-  const targetPx = Math.min(H * (W < 900 ? 0.40 : 0.60), 620);
+  const targetPx = Math.min(H * (W < 900 ? 0.46 : 0.60), 620);
   const fit = targetPx / FIT_H;
   group.scale.setScalar(unitsPerPx * fit);
   updateKeyframes();
@@ -170,7 +170,7 @@ function updateKeyframes() {
   const xR = mobile ? 0 : W * 0.28;
   const yUp = mobile ? H * 0.34 : H * 0.14;
   KEYS = [
-    { p: 0.00, explode: 0,    x: mobile ? 0 : -W * 0.10, y: yUp * 0.78, scale: mobile ? 0.66 : 0.84, opacity: 1, rotY: -0.18 },
+    { p: 0.00, explode: 0,    x: mobile ? 0 : -W * 0.10, y: yUp * 0.78, scale: mobile ? 0.95 : 0.84, opacity: 1, rotY: -0.18 },
     { p: 0.15, explode: 0.12, x: xL * 0.7,  y: yUp * 0.9, scale: 0.80, opacity: 1, rotY: 0.06 },
     { p: 0.33, explode: 1,    x: xL,        y: yUp * 0.35, scale: 0.62, opacity: 1, rotY: 0.22 },
     { p: 0.48, explode: 0.05, x: xR,        y: yUp * 0.8,  scale: 0.74, opacity: 1, rotY: -0.2 },
@@ -223,7 +223,7 @@ function loop() {
   mouse.x += (mouse.tx - mouse.x) * .06; mouse.y += (mouse.ty - mouse.y) * .06;
   if (group) {
     group.position.set(state.x, state.y, 0);
-    const sc = unitsPerPx * (Math.min(H * (W < 900 ? 0.40 : 0.60), 620) / FIT_H) * state.scale;
+    const sc = unitsPerPx * (Math.min(H * (W < 900 ? 0.46 : 0.60), 620) / FIT_H) * state.scale;
     group.scale.setScalar(sc);
     group.rotation.y = state.rotY + mouse.x * .25 + Math.sin(t * .5) * .04;
     group.rotation.x = -0.06 + mouse.y * .12;
