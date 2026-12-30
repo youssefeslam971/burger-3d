@@ -101,8 +101,8 @@ const LAYERS = [
   { src: 'lettuce.png',    w: 304, h: 202 },
   { src: 'bun_top.png',    w: 304, h: 243 }
 ];
-const OVERLAP = [0, 62, 76, 62, 92, 86];
-const FIT_H = 837;
+const OVERLAP = [0, 140, 95, 80, 105, 100];
+const FIT_H = 690;
 
 let renderer, scene, camera, group, meshes = [], clock, unitsPerPx = 1;
 let W = innerWidth, H = innerHeight;
