@@ -101,7 +101,8 @@ const LAYERS = [
   { src: 'lettuce.png',    w: 340, h: 229 },
   { src: 'bun_top.png',    w: 340, h: 268 }
 ];
-const OVERLAP = [0, 288, 152, 154, 110, 148];
+const OVERLAP = [0, 268, 152, 154, 110, 148];
+const FIT_H = 585;
 
 let renderer, scene, camera, group, meshes = [], clock, unitsPerPx = 1;
 let W = innerWidth, H = innerHeight;
@@ -155,7 +156,7 @@ function resize() {
   const visH = 2 * Math.tan((camera.fov / 2) * Math.PI / 180) * camera.position.z;
   unitsPerPx = visH / H;
   const targetPx = Math.min(H * (W < 900 ? 0.40 : 0.60), 620);
-  const fit = targetPx / stackH;
+  const fit = targetPx / FIT_H;
   group.scale.setScalar(unitsPerPx * fit);
   updateKeyframes();
 }
@@ -221,7 +222,7 @@ function loop() {
   mouse.x += (mouse.tx - mouse.x) * .06; mouse.y += (mouse.ty - mouse.y) * .06;
   if (group) {
     group.position.set(state.x, state.y, 0);
-    const sc = unitsPerPx * (Math.min(H * (W < 900 ? 0.40 : 0.60), 620) / stackH) * state.scale;
+    const sc = unitsPerPx * (Math.min(H * (W < 900 ? 0.40 : 0.60), 620) / FIT_H) * state.scale;
     group.scale.setScalar(sc);
     group.rotation.y = state.rotY + mouse.x * .25 + Math.sin(t * .5) * .04;
     group.rotation.x = -0.06 + mouse.y * .12;
