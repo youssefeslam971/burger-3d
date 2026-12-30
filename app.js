@@ -94,20 +94,21 @@ confirmBtn.addEventListener('click', () => {
 /* ============ المشهد ثلاثي الأبعاد ============ */
 const canvas = document.getElementById('gl');
 const LAYERS = [
-  { src: 'bun_bottom.png', w: 336, h: 147 },
-  { src: 'patty.png',      w: 338, h: 145 },
-  { src: 'cheese.png',     w: 350, h: 145 },
-  { src: 'tomato.png',     w: 339, h: 136 },
-  { src: 'lettuce.png',    w: 354, h: 165 },
-  { src: 'bun_top.png',    w: 336, h: 174 }
+  { src: 'bun_bottom.png', w: 340, h: 232 },
+  { src: 'patty.png',      w: 340, h: 235 },
+  { src: 'cheese.png',     w: 340, h: 240 },
+  { src: 'tomato.png',     w: 340, h: 167 },
+  { src: 'lettuce.png',    w: 340, h: 229 },
+  { src: 'bun_top.png',    w: 340, h: 268 }
 ];
-const OVERLAP = [0, 58, 62, 56, 58, 58];
+const OVERLAP = [0, 98, 100, 70, 96, 112];
 
 let renderer, scene, camera, group, meshes = [], clock, unitsPerPx = 1;
 let W = innerWidth, H = innerHeight;
 const state = { explode: 0, x: 0, y: 0, scale: 1, opacity: 1, rotY: 0, rotX: 0 };
 const target = { explode: 0, x: 0, y: 0, scale: 1, opacity: 1, rotY: 0, rotX: 0 };
 let stackH = 0, baseY = [];
+let intro = 0;
 const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
 
 function computeLayout() {
@@ -225,13 +226,16 @@ function loop() {
     group.rotation.y = state.rotY + mouse.x * .25 + Math.sin(t * .5) * .04;
     group.rotation.x = -0.06 + mouse.y * .12;
     const gap = state.explode * 104;
+    intro = Math.min(1, intro + 0.014);
     meshes.forEach((m, i) => {
       const off = (i - (LAYERS.length - 1) / 2) * gap;
-      m.position.y = baseY[i] + off;
+      const d = Math.min(1, Math.max(0, intro * 1.55 - i * 0.11));
+      const e = 1 - Math.pow(1 - d, 3);
+      m.position.y = baseY[i] + off + (1 - e) * (stackH * 1.15);
       m.position.z = (i - 2.5) * state.explode * 9;
       m.rotation.z = (i - 2.5) * state.explode * 0.006;
-      m.material.opacity = state.opacity;
-      m.visible = state.opacity > 0.02;
+      m.material.opacity = state.opacity * e;
+      m.visible = state.opacity * e > 0.02;
     });
   }
   renderer.render(scene, camera);
