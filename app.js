@@ -94,15 +94,15 @@ confirmBtn.addEventListener('click', () => {
 /* ============ المشهد ثلاثي الأبعاد ============ */
 const canvas = document.getElementById('gl');
 const LAYERS = [
-  { src: 'bun_bottom.png', w: 340, h: 232 },
-  { src: 'patty.png',      w: 340, h: 235 },
-  { src: 'cheese.png',     w: 340, h: 240 },
-  { src: 'tomato.png',     w: 340, h: 167 },
-  { src: 'lettuce.png',    w: 340, h: 229 },
-  { src: 'bun_top.png',    w: 340, h: 268 }
+  { src: 'bun_bottom.png', w: 304, h: 206 },
+  { src: 'patty.png',      w: 304, h: 208 },
+  { src: 'cheese.png',     w: 304, h: 213 },
+  { src: 'tomato.png',     w: 304, h: 137 },
+  { src: 'lettuce.png',    w: 304, h: 202 },
+  { src: 'bun_top.png',    w: 304, h: 243 }
 ];
-const OVERLAP = [0, 268, 152, 154, 110, 148];
-const FIT_H = 585;
+const OVERLAP = [0, 62, 76, 62, 92, 86];
+const FIT_H = 837;
 
 let renderer, scene, camera, group, meshes = [], clock, unitsPerPx = 1;
 let W = innerWidth, H = innerHeight;
