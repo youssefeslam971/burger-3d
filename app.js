@@ -170,7 +170,7 @@ function updateKeyframes() {
   const xR = mobile ? 0 : W * 0.28;
   const yUp = mobile ? H * 0.34 : H * 0.14;
   KEYS = [
-    { p: 0.00, explode: 0,    x: mobile ? 0 : -W * 0.10, y: yUp * 0.78, scale: mobile ? 0.95 : 0.84, opacity: 1, rotY: -0.18 },
+    { p: 0.00, explode: 0,    x: mobile ? 0 : -W * 0.10, y: yUp * 0.30, scale: mobile ? 0.80 : 0.84, opacity: 1, rotY: -0.18 },
     { p: 0.15, explode: 0.12, x: xL * 0.7,  y: yUp * 0.9, scale: 0.80, opacity: 1, rotY: 0.06 },
     { p: 0.33, explode: 1,    x: xL,        y: yUp * 0.35, scale: 0.62, opacity: 1, rotY: 0.22 },
     { p: 0.48, explode: 0.05, x: xR,        y: yUp * 0.8,  scale: 0.74, opacity: 1, rotY: -0.2 },
