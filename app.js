@@ -103,6 +103,7 @@ const LAYERS = [
 ];
 const OVERLAP = [0, 140, 95, 80, 105, 100];
 const FIT_H = 690;
+const NUDGE = [58, 0, 0, 0, 0, 0];
 
 let renderer, scene, camera, group, meshes = [], clock, unitsPerPx = 1;
 let W = innerWidth, H = innerHeight;
@@ -232,7 +233,7 @@ function loop() {
       const off = (i - (LAYERS.length - 1) / 2) * gap;
       const d = Math.min(1, Math.max(0, intro * 1.55 - i * 0.11));
       const e = 1 - Math.pow(1 - d, 3);
-      m.position.y = baseY[i] + off + (1 - e) * (stackH * 1.15);
+      m.position.y = baseY[i] + (NUDGE[i] || 0) + off + (1 - e) * (stackH * 1.15);
       m.position.z = (i - 2.5) * state.explode * 9;
       m.rotation.z = (i - 2.5) * state.explode * 0.006;
       m.material.opacity = state.opacity * e;
